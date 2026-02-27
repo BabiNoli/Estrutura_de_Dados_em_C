@@ -24,49 +24,55 @@ Pessoa ler_Pessoa() {
     Pessoa p;
     printf("\nDigite o nome do pessoa: \n\n");
     scanf("%49[^\n]", p.nome);
+
     int c;
-    while ((c = getchar()) != '\n' && c != EOF);
+    while ((c = getchar()) != '\n' && c != EOF) {}
+
     printf("\nDigite a data de nascimento de %s (dd mm aaa): \n\n", p.nome);
     scanf("%d%d%d", &p.data.dia, &p.data.mes, &p.data.ano);
 
     return p;
 }
 
-//procedimento para imprimir as iformacoes de uma Pessoa
+// procedimento para imprimir as iformacoes de uma Pessoa
 void imprimir_pessoa(Pessoa p) {
-    printf("\nNome: %s\nData: %02d/%02d/%04d\n", p.nome, p.data.dia, p.data.mes, p.data.ano);
+    printf("\nNome: %s\nData: %02d/%02d/%04d\n",
+           p.nome, p.data.dia, p.data.mes, p.data.ano);
 }
 
-//funcao para a operacao de push (empilhar)
+// funcao para a operacao de push (empilhar)
 No* empilhar(No *topo) {
     No *novo = malloc(sizeof(No));
 
-    if (novo) {
-        novo->p = ler_Pessoa();
-        novo->prox = topo;
-        topo = novo;
-    }
-    else {
+    if (novo == NULL) {
         printf("Erro na alocacao de memoria...\n\n");
         return NULL;
     }
+
+    // Explain: Simplify by early return, and effectively return top.
+    // It was missing.
+    novo->p = ler_Pessoa();
+    novo->prox = topo;
+    topo = novo;
+
+    return topo;
 }
 
-//funcao para a operacao de pop (desempilhar)
+// funcao para a operacao de pop (desempilhar)
 No* desempilhar(No **topo) {
     if (*topo == NULL) {
         printf("Erro na desempilhar. A Pilha esta vazia\n\n");
         return NULL;
     }
-    else {
-        No *remover = *topo;
-        *topo = remover->prox;
-        printf("Um elemento foi desempilhado do topo.\n\n");
-        return remover;
-    }
+    // Explain: This doesn't need to be in else block.
+    // Previous block already exits function
+    No *remover = *topo;
+    *topo = remover->prox;
+    printf("Um elemento foi desempilhado do topo.\n\n");
+    return remover;
 }
 
-//procedimento para imprimir toda a pilha
+// procedimento para imprimir toda a pilha
 void imprimir_pilha(No *topo) {
     printf("\n----------------- PILHA -----------------\n");
     while (topo) {
@@ -83,7 +89,11 @@ int main() {
     int opcao;
 
     do {
-        printf("\n0 - Sair\n1 - Empilhar\n2 - Desempilhar\n3 - Imprimir\n\nOpcao: ");
+        printf("\n0 - Sair\n");
+        printf("1 - Empilhar\n");
+        printf("2 - Desempilhar\n");
+        printf("3 - Imprimir\n");
+        printf("\nOpcao: ");
         scanf("%d", &opcao);
         getchar();
 
@@ -101,9 +111,9 @@ int main() {
                 printf("\nElemento removido com Sucesso!.\n");
                 imprimir_pessoa(remover->p);
                 count--;
-            }
-            else
+            } else {
                 printf("\nSem no a remover.\n");
+            }
             break;
         case 3:
             imprimir_pilha(topo);
@@ -112,6 +122,6 @@ int main() {
         default:
             printf("Opcao invalida\n\n");
         }
-    } while(opcao != 0);
+    } while (opcao != 0);
     return 0;
 }
