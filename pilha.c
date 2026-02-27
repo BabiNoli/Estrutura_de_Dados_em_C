@@ -49,7 +49,7 @@ No* empilhar(No *topo) {
         return NULL;
     }
 
-    // Explain: Simplify by early return, and effectively return top.
+    // Explanation: Simplify by early return, and effectively return top.
     // It was missing.
     novo->p = ler_Pessoa();
     novo->prox = topo;
@@ -64,7 +64,7 @@ No* desempilhar(No **topo) {
         printf("Erro na desempilhar. A Pilha esta vazia\n\n");
         return NULL;
     }
-    // Explain: This doesn't need to be in else block.
+    // Explanation: This doesn't need to be in else block.
     // Previous block already exits function
     No *remover = *topo;
     *topo = remover->prox;
